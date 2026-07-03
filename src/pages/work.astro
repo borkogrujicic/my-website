@@ -1,0 +1,138 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const projects = [
+  {
+    id: "plaid-salesforce",
+    title: "Plaid – Salesforce Integration",
+    subtitle: "Custom solution",
+    problem: "The client needed to bring customer financial data from Plaid into Salesforce for real-time visibility into financial health. Off-the-shelf solutions didn't fit their workflow or data model.",
+    solution: "Built a webhook-driven architecture for real-time data synchronization. Each customer received a unique Plaid link through an Experience Cloud site, where they could securely authorize the connection themselves. From there, Plaid webhooks trigger Apex callouts that transform and map the financial data into Salesforce objects — with idempotent webhook processing and comprehensive error handling and retry logic for failed syncs. The result was cleaner reporting and a far easier way to review each customer's financial standing.",
+    result: "Because financial data was verified automatically through Plaid, sales and marketing reps could move customers to the next step as soon as the results came back clean — no waiting on manual compliance approval. When the data checked out, the process just kept moving.",
+    tags: ["LWC", "Plaid API", "Experience Cloud", "Apex (Async)", "Webhooks", "REST API", "Unit Testing (Apex)"],
+  },
+  {
+    id: "zuora-salesforce",
+    title: "Zuora – Salesforce Integration",
+    subtitle: "Subscription billing",
+    problem: "Subscription and billing data lived in Zuora while the back-office and finance teams worked in Salesforce Service Cloud. Handling subscription and invoice tasks meant constantly switching between systems, slowing everyone down.",
+    solution: "Built a custom LWC component in Service Cloud that brought Zuora directly into the teams' workflow. Back-office staff could see each customer's subscriptions, plans, and expiry dates at a glance. Finance could act on billing directly from Salesforce — cancelling and reverting invoices and handling related tasks — without ever leaving the platform.",
+    result: "Service reps could pull up a client's subscription details in seconds instead of scrambling to figure out what a customer actually had. Finance handled billing tasks directly, without routing every request through Zuora administrators. Two teams, working faster and more independently, from the system they were already in.",
+    tags: ["LWC", "Zuora API", "Service Cloud", "Apex", "REST API"],
+  },
+  {
+    id: "cicd-pipeline",
+    title: "CI/CD Pipeline — From Change Sets to Git",
+    subtitle: "DevOps transformation",
+    problem: "The team was deploying with change sets — slow, error-prone, and nearly impossible to track. No clear history of what changed between releases, no easy rollback, and metadata differences that were hard to see until something broke in production.",
+    solution: "Designed and built a Git-based CI/CD pipeline on GitLab, moving the entire deployment process off change sets. Every change now flows through version control with full visibility into metadata differences, a clear release history, and automated deployments between environments. Reviews happen in merge requests before anything ships.",
+    result: "Deployments went from unreliable — validating against only specific tests — to full org validation on every release, so nothing ships broken. And when something does break in production, releases are far easier to fix and revert. The real win isn't speed; it's reliability and confidence.",
+    tags: ["GitLab CI/CD", "Git", "SFDX", "Metadata API", "Change Tracking", "Automated Deployments"],
+  },
+  {
+    id: "sap-salesforce",
+    title: "SAP – Salesforce Integration",
+    subtitle: "Enterprise project",
+    problem: "A large organization wanted to connect its ERP and CRM systems, so that customer data, deliveries, orders, and everything both worlds hold could be tracked in one place. Until then, the two systems lived apart, which meant manual work and inconsistencies between them.",
+    solution: "Worked on a large-scale enterprise integration, implementing the data flow between SAP and Salesforce based on the solution architect's design. My focus was account synchronization between the two systems — mapping and syncing customer data so both stayed consistent — alongside the broader effort to bring ERP and CRM data together. Worked closely with both the SAP and Salesforce teams to keep data integrity across systems.",
+    result: "Customer, delivery, and order data flowed between ERP and CRM instead of being maintained by hand in two places — cutting out manual reconciliation and the errors that came with it, and giving both sides a consistent, shared view of the customer.",
+    tags: ["Salesforce", "SAP", "Apex", "Batch Processing", "Data Integration", "REST API"],
+  },
+];
+---
+
+<BaseLayout
+  title="Salesforce Engineer — Work & Case Studies"
+  description="Salesforce Engineer case studies: integrations with Plaid, SAP, and Zuora. Real problems, solutions, and results."
+>
+  <article class="container max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <!-- Page header -->
+    <header class="text-center mb-16 md:mb-20">
+      <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">
+        Work & case studies
+      </h1>
+      <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+        Detailed look at integration projects and problems I've solved.
+      </p>
+    </header>
+
+    <!-- Project cards -->
+    <div class="space-y-8 md:space-y-10">
+      {projects.map((project, index) => (
+        <section
+          id={project.id}
+          class="scroll-mt-24 rounded-2xl border-t-2 border-r-2 border-b-2 border-l-4 border-border/50 border-l-highlight bg-card p-8 md:p-10 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          data-reveal
+          style={`transition-delay: ${index * 100}ms`}
+        >
+          <div class="space-y-6">
+            <!-- Project header -->
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-highlight/10 text-link font-bold text-lg flex-shrink-0">
+                {index + 1}
+              </span>
+              <span class="inline-block px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20">
+                {project.subtitle}
+              </span>
+            </div>
+
+            <!-- Content -->
+            <div>
+              <h2 class="font-display text-2xl md:text-3xl font-bold mb-6">{project.title}</h2>
+
+              <div class="space-y-6 mb-6">
+                <div>
+                  <h3 class="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true"></span>
+                    The problem
+                  </h3>
+                  <p class="text-foreground leading-relaxed">{project.problem}</p>
+                </div>
+                <div>
+                  <h3 class="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true"></span>
+                    The solution
+                  </h3>
+                  <p class="text-foreground leading-relaxed">{project.solution}</p>
+                </div>
+                <div>
+                  <h3 class="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true"></span>
+                    The result
+                  </h3>
+                  <p class="text-muted-foreground leading-relaxed italic">{project.result}</p>
+                </div>
+              </div>
+
+              <!-- Tech stack / tags -->
+              <div class="mb-6">
+                <h3 class="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+                  <span class="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true"></span>
+                  Tech stack
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span class="inline-flex items-center rounded-md border border-border/60 px-2.5 py-1 text-xs font-medium bg-muted/40 text-foreground">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-16 md:mt-20 pt-12 border-t border-border/50 text-center" data-reveal>
+      <p class="text-muted-foreground mb-6">Want to discuss a similar project?</p>
+      <a
+        href="/contact"
+        class="inline-flex items-center justify-center rounded-xl text-base font-semibold bg-highlight text-highlight-foreground hover:bg-highlight/90 hover:scale-[1.02] h-12 px-10 transition-all duration-300 shadow-lg shadow-highlight/20"
+      >
+        Get in touch
+      </a>
+    </div>
+  </article>
+</BaseLayout>

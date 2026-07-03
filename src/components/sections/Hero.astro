@@ -9,10 +9,10 @@
  * ```astro
  * <Hero
  *   title="Build amazing products faster"
- *   subtitle="Pre-built components for Astro.js"
+ *   subtitle="A short supporting line"
  *   badge="v1.0"
- *   primaryCta={{ href: "/sections", label: "Browse Components" }}
- *   secondaryCta={{ href: "https://github.com/holger1411/astrodeck", label: "GitHub" }}
+ *   primaryCta={{ href: "/contact", label: "Get in touch" }}
+ *   secondaryCta={{ href: "/work", label: "View case studies" }}
  * />
  * ```
  *
@@ -29,9 +29,10 @@ interface Props {
   primaryCta?: { href: string; label: string };
   secondaryCta?: { href: string; label: string };
   badge?: string;
+  availability?: string;
 }
 
-const { title, subtitle, primaryCta, secondaryCta, badge } = Astro.props;
+const { title, subtitle, primaryCta, secondaryCta, badge, availability } = Astro.props;
 
 // Optimized grid generation - reduced size and deterministic pattern
 // Using seeded pseudo-random for consistent SSR output
@@ -85,14 +86,20 @@ const svgHeight = gridSize * (squareSize + gap);
 ---
 
 <section class="min-h-[70vh] flex items-center py-[10vh] md:py-[12vh] relative overflow-hidden">
-  <!-- GitHub Contribution Grid Background as SVG -->
-  <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none" style="z-index: 0;">
+  <!-- Subtle gradient overlay for depth -->
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/30 pointer-events-none" style="z-index: 1;" aria-hidden="true"></div>
+  <!-- Radial glow in center (dark mode) -->
+  <div class="absolute inset-0 pointer-events-none opacity-0 dark:opacity-100" style="z-index: 0; background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(13,157,218,0.12), transparent 70%);" aria-hidden="true"></div>
+  <!-- Amber accent glow, off-center, both modes -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.10] dark:opacity-[0.16]" style="z-index: 0; background: radial-gradient(circle 45% at 85% 15%, rgba(245,158,11,0.35), transparent 70%);" aria-hidden="true"></div>
+  <!-- Grid Background -->
+  <div class="absolute inset-0 flex items-center justify-center opacity-[0.07] dark:opacity-[0.12] pointer-events-none" style="z-index: 0;">
     <svg 
       width={svgWidth} 
       height={svgHeight} 
       viewBox={`0 0 ${svgWidth} ${svgHeight}`}
       xmlns="http://www.w3.org/2000/svg" 
-      class="text-foreground"
+      class="text-primary dark:text-primary"
       aria-hidden="true"
     >
       {rects.map(rect => (
@@ -109,16 +116,13 @@ const svgHeight = gridSize * (squareSize + gap);
     </svg>
   </div>
 
-  <div class="container max-w-5xl mx-auto flex flex-col items-center gap-6 text-center relative" style="z-index: 1;">
+  <div class="container max-w-5xl mx-auto flex flex-col items-center gap-6 text-center relative" style="z-index: 2;">
     {badge && (
-      <div class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium">
-        <span class="bg-foreground text-background px-2 py-0.5 rounded-md font-semibold text-xs">
-          v1.5.1
-        </span>
-        <span>Open Source & MIT Licensed</span>
+      <div class="inline-flex items-center rounded-full border border-border/60 bg-card/50 px-4 py-1.5 text-sm font-medium text-muted-foreground">
+        {badge}
       </div>
     )}
-    <h1 class="text-5xl font-bold leading-tight tracking-tight md:text-7xl lg:text-8xl lg:leading-[1.1] max-w-5xl">
+    <h1 class="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl max-w-4xl">
       {title}
     </h1>
     <p class="max-w-[800px] text-xl text-muted-foreground md:text-2xl" set:html={subtitle} />
@@ -126,7 +130,7 @@ const svgHeight = gridSize * (squareSize + gap);
       {primaryCta && (
         <a
           href={primaryCta.href}
-          class="group relative inline-flex items-center justify-center whitespace-nowrap rounded-md text-base font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 h-12 px-12 shadow-lg shadow-primary/30 hover:shadow-[0_20px_50px_rgba(59,130,246,0.6)] overflow-hidden"
+          class="group relative inline-flex items-center justify-center whitespace-nowrap rounded-xl text-base font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-highlight text-highlight-foreground hover:bg-highlight/90 hover:scale-[1.02] hover:shadow-xl hover:shadow-highlight/25 h-12 px-12 shadow-lg overflow-hidden"
         >
           <!-- Shine effect overlay -->
           <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></span>
@@ -140,11 +144,14 @@ const svgHeight = gridSize * (squareSize + gap);
       {secondaryCta && (
         <a
           href={secondaryCta.href}
-          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 px-8"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border-2 border-primary/30 bg-transparent hover:bg-primary/10 hover:border-primary/50 h-12 px-8"
         >
           {secondaryCta.label}
         </a>
       )}
     </div>
+    {availability && (
+      <p class="text-sm text-muted-foreground mt-2">{availability}</p>
+    )}
   </div>
 </section>

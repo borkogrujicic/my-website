@@ -9,21 +9,24 @@ interface Props {
 const { title, description, cta, id } = Astro.props;
 ---
 
-<section id={id} class="py-24">
+<section id={id} class="py-24" data-reveal>
   <div class="container max-w-5xl mx-auto">
-    <div class="rounded-lg border bg-muted/50 p-8 md:p-12 text-center">
-    <h2 class="text-3xl font-bold leading-[1.1] sm:text-3xl md:text-4xl">
-      {title}
-    </h2>
-    <p class="mt-4 text-muted-foreground max-w-[600px] mx-auto">
-      {description}
-    </p>
-    <a
-      href={cta.href}
-      class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 mt-6"
-    >
-      {cta.label}
-    </a>
+    <div class="relative overflow-hidden rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/10 via-muted/30 to-primary/5 p-10 md:p-14 text-center shadow-xl shadow-primary/5">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(13,157,218,0.08),transparent)] pointer-events-none" aria-hidden="true"></div>
+      <div class="relative">
+        <h2 class="font-display text-3xl font-bold leading-[1.1] sm:text-3xl md:text-4xl">
+          {title}
+        </h2>
+        <p class="mt-4 text-muted-foreground max-w-[600px] mx-auto text-lg">
+          {description}
+        </p>
+        <a
+          href={cta.href}
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-xl text-base font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-highlight text-highlight-foreground hover:bg-highlight/90 hover:scale-[1.02] hover:shadow-xl shadow-lg shadow-highlight/20 h-12 px-10 mt-8"
+        >
+          {cta.label}
+        </a>
+      </div>
     </div>
   </div>
 </section>

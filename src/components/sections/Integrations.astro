@@ -1,0 +1,98 @@
+---
+/**
+ * Integrations Section
+ * Highlights major integration projects and experience.
+ */
+interface Integration {
+  name: string;
+  description: string;
+  highlight?: string;
+  href?: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  integrations?: Integration[];
+}
+
+const { 
+  title = "Enterprise integrations I've shipped",
+  subtitle,
+  integrations = [
+    { name: "Plaid ↔ Salesforce", description: "Financial data sync — built a custom Salesforce integration pulling real-time Plaid financial data into CRM records.", highlight: "Built from scratch", href: "/work#plaid-salesforce" },
+    { name: "SAP ↔ Salesforce", description: "ERP ↔ CRM sync — large-scale bidirectional integration keeping SAP and Salesforce in sync across the org.", highlight: "Enterprise project", href: "/work#sap-salesforce" },
+    { name: "Zuora ↔ Salesforce", description: "Subscription billing — integrated Zuora with Salesforce, including a custom quote builder component built from scratch.", highlight: "Billing sync", href: "/work#zuora-salesforce" },
+  ]
+} = Astro.props;
+---
+
+<section class="py-24 px-6 bg-muted/20" data-reveal>
+  <div class="container max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <div class="inline-block px-4 py-1.5 bg-highlight/15 text-link text-sm font-medium rounded-full border border-highlight/30 mb-4">
+        Integration expertise
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+        {title}
+      </h2>
+      <p class="mt-4 text-muted-foreground max-w-2xl mx-auto">
+        {subtitle}
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {integrations.map((integration, index) => (
+        integration.href ? (
+          <a
+            href={integration.href}
+            class="group relative overflow-hidden bg-card rounded-2xl border-2 border-border/50 p-6 shadow-lg hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300 block"
+            data-reveal
+            style={`transition-delay: ${index * 80}ms`}
+          >
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-lg mb-1">{integration.name}</h3>
+                <p class="text-sm text-muted-foreground mb-2">{integration.description}</p>
+                {integration.highlight && (
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium">
+                    {integration.highlight}
+                  </span>
+                )}
+              </div>
+            </div>
+          </a>
+        ) : (
+          <div
+            class="group relative overflow-hidden bg-card rounded-2xl border-2 border-border/50 p-6 shadow-lg hover:shadow-xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300"
+            data-reveal
+            style={`transition-delay: ${index * 80}ms`}
+          >
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-lg mb-1">{integration.name}</h3>
+                <p class="text-sm text-muted-foreground mb-2">{integration.description}</p>
+                {integration.highlight && (
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium">
+                    {integration.highlight}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        )
+      ))}
+    </div>
+  </div>
+</section>

@@ -3,71 +3,67 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Certifications from "@/components/sections/Certifications.astro";
 import TechStack from "@/components/sections/TechStack.astro";
+import Integrations from "@/components/sections/Integrations.astro";
 import Features from "@/components/sections/Features.astro";
-import Interests from "@/components/sections/Interests.astro";
 import CTA from "@/components/sections/CTA.astro";
 
-const features = [
+const services = [
   {
-    title: "Sales & Service Cloud",
-    description: "Deep expertise in both Sales Cloud and Service Cloud—building flows, automations, and custom solutions that drive results.",
-    icon: "chart",
+    title: "Salesforce Development",
+    description: "Apex, LWC, and Flow, built the way I'd want to inherit them: tested, documented, and not held together with workarounds. Including quote-builder work when that's where the complexity lives.",
+    icon: "code",
   },
   {
-    title: "Custom Solutions",
-    description: "Built tailored solutions that solve real business problems. From complex integrations to bespoke Lightning components.",
-    icon: "zap",
-  },
-  {
-    title: "Business Growth",
-    description: "Helped organizations scale by streamlining processes, improving data quality, and enabling teams to work smarter.",
-    icon: "users",
-  },
-  {
-    title: "Sales Team Enablement",
-    description: "Empowered sales teams with better tools, automation, and visibility—leading to stronger pipeline and better outcomes.",
-    icon: "shield",
-  },
-  {
-    title: "Cross-Industry Experience",
-    description: "Worked across various industries—from outsource to in-house—delivering solutions that fit each unique context.",
+    title: "Integrations",
+    description: "Salesforce rarely lives alone. I've connected it to Zuora, Plaid, Stripe Identity, and SAP — with proper error handling, not just a happy-path demo.",
     icon: "globe",
   },
   {
-    title: "7+ Years Experience",
-    description: "From agency to in-house engineer. Proven track record of delivering value and growing with the platform.",
-    icon: "lock",
+    title: "Org Health & Cost Optimization",
+    description: "License right-sizing, storage cleanup, legacy flow audits. I look for where your org is quietly costing you money or waiting to break, and fix it before it does.",
+    icon: "chart",
+  },
+  {
+    title: "AI-Powered Salesforce",
+    description: "LLM-powered features built into Salesforce workflows — used where they genuinely save time, not bolted on for the sake of it.",
+    icon: "zap",
+  },
+  {
+    title: "CI/CD & DevOps",
+    description: "Automated Git pipelines for Salesforce — faster, cheaper, more reliable releases with full change tracking and easy rollbacks. Deployment becomes a non-event instead of a risk.",
+    icon: "shield",
   },
 ];
 ---
 
-<BaseLayout 
-  title="Salesforce Engineer & Developer" 
-  description="7+ years building custom Salesforce solutions. Sales Cloud, Service Cloud, and helping businesses grow. In-house engineer with cross-industry experience."
+<BaseLayout
+  title="Salesforce Engineer — Integrations Specialist"
+  description="Salesforce Engineer specializing in integrations. 7+ years across development, admin work, and building solutions for companies that can't afford a second attempt."
 >
   <Hero
-    title="Salesforce Engineer building solutions that drive growth."
-    subtitle="7+ years of experience across <mark>Sales Cloud</mark> and <mark>Service Cloud</mark>. I've built custom solutions, helped businesses scale, and empowered sales teams to deliver better results—from outsource to in-house, across various industries."
-    primaryCta={{ href: "#contact", label: "Get in touch" }}
-    secondaryCta={{ href: "/blog", label: "Read my blog" }}
+    title="I build and automate Salesforce solutions that make teams happier and more efficient — clean code, architecture that holds up, and less time fighting the tools."
+    subtitle="7+ years across development, admin work, and integrations — connecting Salesforce to the systems businesses run on, with Git-based CI/CD that makes releases reliable."
+    badge="Salesforce Engineer · Integrations & CI/CD"
+    primaryCta={{ href: "/contact", label: "Get in touch" }}
+    secondaryCta={{ href: "/work", label: "View case studies" }}
   />
 
   <Certifications />
 
-  <TechStack />
-
   <Features
-    title="What I bring to the table"
-    subtitle="Proven experience delivering value across the Salesforce ecosystem."
-    features={features}
+    title="Services"
+    subtitle="Where I spend most of my time, and where I can be the most useful to you."
+    features={services}
   />
 
-  <Interests />
+  <TechStack />
+
+  <Integrations />
 
   <CTA
     id="contact"
     title="Let's work together"
-    description="Looking for a Salesforce engineer who can build custom solutions and help your team succeed? I'd love to hear from you."
-    cta={{ href: "mailto:hello@borkodev.com", label: "Say hello" }}
+    description="I take on a limited number of contracts at a time. If you need a Salesforce engineer who can own a problem end-to-end — reach out."
+    cta={{ href: "/contact", label: "Get in touch" }}
   />
 </BaseLayout>

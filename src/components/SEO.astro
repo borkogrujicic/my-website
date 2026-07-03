@@ -35,7 +35,7 @@ const {
   image = '/cover.png',
   type = 'website',
   publishedTime,
-  author = 'borkodev',
+  author = 'borko.dev',
   noindex = false,
 } = Astro.props;
 
@@ -44,7 +44,7 @@ const siteUrl = Astro.site ?? new URL('http://localhost:4321');
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const socialImageURL = new URL(image, siteUrl);
 
-const siteName = 'borkodev';
+const siteName = 'borko.dev';
 ---
 
 <!-- Primary Meta Tags -->
@@ -82,6 +82,5 @@ const siteName = 'borkodev';
 <meta name="twitter:image" content={socialImageURL} />
 <meta name="twitter:image:alt" content={title} />
 
-<!-- Sitemap & RSS -->
+<!-- Sitemap -->
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title="borkodev Blog RSS Feed" href="/rss.xml" />

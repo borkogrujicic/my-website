@@ -17,51 +17,71 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Variable.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* Light mode colors */
-  --color-background: oklch(100% 0 0);
-  --color-foreground: oklch(9.8% 0.0016 286.75);
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Light mode - Salesforce-inspired, light blue tint */
+  --color-background: #f0f7fc;
+  --color-foreground: #16325c;
   --color-card: oklch(100% 0 0);
-  --color-card-foreground: oklch(9.8% 0.0016 286.75);
+  --color-card-foreground: oklch(22% 0.05 260);
   --color-popover: oklch(100% 0 0);
-  --color-popover-foreground: oklch(9.8% 0.0016 286.75);
-  --color-primary: oklch(11.2% 0.0079 286.75);
-  --color-primary-foreground: oklch(98% 0.0011 286.75);
-  --color-secondary: oklch(96.1% 0.0011 286.75);
-  --color-secondary-foreground: oklch(11.2% 0.0079 286.75);
-  --color-muted: oklch(96.1% 0.0011 286.75);
-  --color-muted-foreground: oklch(40% 0.0018 286.75);
-  --color-accent: oklch(96.1% 0.0011 286.75);
-  --color-accent-foreground: oklch(11.2% 0.0079 286.75);
+  --color-popover-foreground: oklch(22% 0.05 260);
+  --color-primary: #0176d3;
+  --color-primary-foreground: oklch(98% 0 0);
+  --color-secondary: oklch(95% 0.02 250);
+  --color-secondary-foreground: oklch(22% 0.05 260);
+  --color-muted: oklch(95% 0.02 250);
+  --color-muted-foreground: oklch(45% 0.04 260);
+  --color-accent: oklch(92% 0.04 250);
+  --color-accent-foreground: oklch(22% 0.05 260);
+  --color-highlight: #f59e0b;
+  --color-highlight-foreground: #032d60;
+  --color-link: #b45309;
   --color-destructive: oklch(60.2% 0.177 29.23);
   --color-destructive-foreground: oklch(98% 0.0011 286.75);
-  --color-border: oklch(91.4% 0.009 286.75);
-  --color-input: oklch(91.4% 0.009 286.75);
-  --color-ring: oklch(9.8% 0.0016 286.75);
+  --color-border: oklch(88% 0.02 250);
+  --color-input: oklch(88% 0.02 250);
+  --color-ring: #0176d3;
 
   --radius: 0.5rem;
 }
 
+html.dark,
 .dark {
-  --color-background: oklch(1.5% 0 0);
-  --color-foreground: oklch(98% 0 0);
-  --color-card: oklch(4% 0 0);
-  --color-card-foreground: oklch(98% 0 0);
-  --color-popover: oklch(4% 0 0);
-  --color-popover-foreground: oklch(98% 0 0);
-  --color-primary: oklch(98% 0 0);
-  --color-primary-foreground: oklch(1.5% 0 0);
-  --color-secondary: oklch(10% 0 0);
-  --color-secondary-foreground: oklch(98% 0 0);
-  --color-muted: oklch(10% 0 0);
-  --color-muted-foreground: oklch(71% 0 0);
-  --color-accent: oklch(10% 0 0);
-  --color-accent-foreground: oklch(98% 0 0);
+  /* Dark mode - deep, layered navy with a real elevation hierarchy */
+  --color-background: #020917;
+  --color-foreground: #e5ecf5;
+  --color-card: #0a1b31;
+  --color-card-foreground: #e5ecf5;
+  --color-popover: #0a1b31;
+  --color-popover-foreground: #e5ecf5;
+  --color-primary: #0d9dda;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #041225;
+  --color-secondary-foreground: #e5ecf5;
+  --color-muted: #041225;
+  --color-muted-foreground: #8c99ab;
+  --color-accent: #17273c;
+  --color-accent-foreground: #e5ecf5;
+  --color-highlight: #fbbf24;
+  --color-highlight-foreground: #032d60;
+  --color-link: #fbbf24;
   --color-destructive: oklch(30.6% 0.132 29.23);
   --color-destructive-foreground: oklch(98% 0 0);
-  --color-border: oklch(25% 0 0);
-  --color-input: oklch(25% 0 0);
-  --color-ring: oklch(80% 0 0);
+  --color-border: #313e50;
+  --color-input: #313e50;
+  --color-ring: #0d9dda;
 }
 
 * {
@@ -71,19 +91,20 @@
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
+  font-family: var(--font-sans);
 }
 
 mark {
-  background-color: oklch(92% 0.05 150);
-  color: oklch(25% 0.02 150);
+  background-color: oklch(85% 0.12 250);
+  color: oklch(25% 0.05 260);
   font-weight: 600;
   padding: 0.1em 0.2em;
   border-radius: 0.2em;
 }
 
 .dark mark {
-  background-color: oklch(35% 0.05 150);
-  color: oklch(95% 0.02 150);
+  background-color: oklch(45% 0.12 250);
+  color: oklch(98% 0.01 250);
 }
 
 /* Ensure proper text contrast in dark mode */
@@ -111,4 +132,54 @@ mark {
   --tw-prose-bold: var(--color-foreground);
   --tw-prose-quotes: var(--color-muted-foreground);
   --tw-prose-code: var(--color-foreground);
+}
+
+/* Post body: display font on headings only — body text, lists, and
+   blockquotes stay on the regular sans for comfortable long-form reading */
+.prose :where(h1, h2, h3):not(:where([class~="not-prose"] *)) {
+  font-family: var(--font-display);
+}
+
+.prose :where(code, pre):not(:where([class~="not-prose"] *)) {
+  font-family: var(--font-mono);
+}
+
+/* Shiki dual-theme code blocks: defaultColor: false in astro.config.mjs makes
+   Shiki emit --shiki-light/--shiki-dark variables without applying either —
+   these two rules are what actually consume them. Dark mode here is a manual
+   .dark class toggle (not prefers-color-scheme), so the override targets that
+   instead of Astro's default data-theme/media-query pattern. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Scroll-reveal: fade/slide-in sections and cards, disabled for reduced motion.
+   Scoped to html.js so [data-reveal] content stays visible if JS never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

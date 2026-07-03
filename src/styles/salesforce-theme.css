@@ -1,0 +1,47 @@
+/**
+ * Salesforce theme overrides - loaded last to ensure they take effect
+ *
+ * Color variables live in globals.css (@theme / .dark) as the single source of
+ * truth. This file only carries polish rules that aren't plain variable values.
+ */
+
+/* Force body and main content backgrounds */
+body {
+  background-color: var(--color-background) !important;
+  color: var(--color-foreground) !important;
+}
+
+html.dark body {
+  background-color: var(--color-background) !important;
+  color: var(--color-foreground) !important;
+}
+
+/* Force header/footer in dark mode */
+html.dark header,
+html.dark footer {
+  background-color: var(--color-background) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Polish: smooth transitions, card shadows */
+html.dark .shadow-lg {
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--color-border) !important;
+}
+
+/* Section dividers - subtle */
+section {
+  transition: background-color 0.3s ease;
+}
+
+:root .text-muted-foreground {
+  color: #3e3e3c !important;
+}
+
+/* Dark mode: prevent blue from overwriting text - links inherit foreground unless explicitly styled */
+html.dark a:not([class*="text-primary"]):not([class*="bg-primary"]):not([class*="text-link"]):not([class*="text-highlight"]):not([class*="bg-highlight"]) {
+  color: inherit;
+}
+
+html.dark .text-muted-foreground {
+  color: var(--color-muted-foreground) !important;
+}

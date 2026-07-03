@@ -1,0 +1,118 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Monogram from "@/components/Monogram.astro";
+
+const photoPath = "[PHOTO_PATH]";
+const hasPhoto = !photoPath.startsWith("[");
+
+const workflowItems = [
+  {
+    title: "Understanding the Business",
+    description: "Before any code, I dig into how the business actually works — the domain, the people who'll use the system, and what they're really trying to achieve. My background in sales means I pick up a new industry quickly and ask the questions that surface the real requirements.",
+  },
+  {
+    title: "Discovery & Documentation",
+    description: "Requirements gathering and clear scope up front. Technical specs, data models, and integration contracts documented before the build starts — so there are no surprises halfway through.",
+  },
+  {
+    title: "Implementation",
+    description: "Clean, maintainable code built on solid patterns. Metadata as code with SFDX and source tracking, everything in Git with feature branches, pull requests, and code review.",
+  },
+  {
+    title: "Testing & Quality",
+    description: "Unit tests for Apex, Jest for LWC, and regression checks before anything merges. The goal is simple: nothing ships broken.",
+  },
+  {
+    title: "CI/CD & Reliable Releases",
+    description: "Git-based pipelines that deploy automatically and keep changes easy to track, roll back, and maintain — so releases are reliable instead of stressful.",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Development workflow, methodology, and a bit about how I work. SFDX, Git, discovery-first approach."
+>
+  <article class="container max-w-2xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <header class="mb-12">
+      <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-border/50 bg-muted flex items-center justify-center mb-6">
+        {hasPhoto ? (
+          <img
+            src={photoPath}
+            alt="Borko Grujicic, Salesforce Engineer"
+            class="w-full h-full object-cover"
+          />
+        ) : (
+          <Monogram size="xl" class="w-full h-full" label="Borko Grujicic" />
+        )}
+      </div>
+      <h1 class="font-display text-4xl font-bold tracking-tight mb-4">
+        About
+      </h1>
+    </header>
+
+    <div class="space-y-12">
+      <!-- Story -->
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold mb-6">My story</h2>
+        <div class="space-y-4 text-muted-foreground leading-relaxed">
+          <p>
+            I didn't start out in tech. After college I went into sales — and it
+            turned out to be the best possible training for what I do now: you
+            learn to communicate clearly, listen for what people actually mean,
+            and get up to speed on a new industry fast, because you have to.
+          </p>
+          <p>
+            In 2019 I made the jump into IT, and Salesforce is where I found my
+            footing. Something about the platform — half engineering, half
+            business logic — fit the way I think. Since then I've built my own
+            consultancy, Apex Force IT, working C2C with clients across the EU
+            and internationally from Novi Sad, Serbia. I'm Salesforce Certified
+            Platform Developer I and Administrator.
+          </p>
+          <p>
+            Most of what I actually enjoy doing isn't glamorous: untangling a
+            legacy Flow nobody wants to touch, right-sizing licenses before a
+            renewal, clearing out storage limits, or just sitting with a debug
+            log until the org tells me what's really going on. That's where the
+            real value usually is.
+          </p>
+          <p>
+            Outside of work: gym most days, a homelab I'm always half-rebuilding,
+            and camping trips with my wife and our poodle. I'm also the guy
+            who'll still be turning over a decision two days after it's already
+            been made.
+          </p>
+        </div>
+      </section>
+
+      <!-- Development Workflow -->
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold mb-6">Development workflow</h2>
+        <p class="text-muted-foreground leading-relaxed mb-8">
+          How I approach Salesforce projects — from understanding the problem to shipping the solution.
+        </p>
+        <ul class="space-y-6">
+          {workflowItems.map((item) => (
+            <li class="flex gap-4">
+              <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-semibold">
+                ✓
+              </span>
+              <div>
+                <h3 class="font-medium text-foreground">{item.title}</h3>
+                <p class="text-sm text-muted-foreground mt-1">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Cross-links -->
+      <section class="pt-8 border-t border-border/50" data-reveal>
+        <p class="text-muted-foreground leading-relaxed">
+          For the professional overview, see <a href="/" class="text-link hover:underline">Home</a>. For what I've built, see <a href="/work" class="text-link hover:underline">Work</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

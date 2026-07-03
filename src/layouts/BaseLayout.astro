@@ -29,8 +29,9 @@
  * Use for: Blog posts, about pages, documentation, content pages
  * Don't use for: Full-width showcases (use FullWidthLayout), auth pages (use AuthLayout)
  */
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import "@/styles/globals.css";
+import "@/styles/salesforce-theme.css";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SEO from "@/components/SEO.astro";
@@ -48,14 +49,14 @@ interface Props {
 
 const { 
   title, 
-  description = "Salesforce Engineer — 7+ years building custom solutions. Sales Cloud, Service Cloud, and driving business growth.",
+  description = "Salesforce Engineer — 7+ years across development, admin work, and building solutions. Enterprise integrations and production-ready custom solutions.",
   image,
   type = 'website',
   publishedTime,
   author,
 } = Astro.props;
 
-const fullTitle = `${title} | borkodev`;
+const fullTitle = `${title} | borko.dev`;
 ---
 
 <!doctype html>
@@ -63,6 +64,7 @@ const fullTitle = `${title} | borkodev`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <FontPreload />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
@@ -74,8 +76,22 @@ const fullTitle = `${title} | borkodev`;
       publishedTime={publishedTime}
       author={author}
     />
-    <ViewTransitions />
+    <ClientRouter />
+    <style is:inline>
+      /* Salesforce theme - inline so it always applies */
+      html.dark body,
+      html.dark header,
+      html.dark footer,
+      html.dark main,
+      html.dark .bg-background { background-color: var(--color-background) !important; }
+      html.dark .bg-card { background-color: var(--color-card) !important; }
+      html.dark .bg-muted { background-color: var(--color-muted) !important; }
+      html.dark .bg-accent { background-color: var(--color-accent) !important; }
+      html.dark .bg-primary { background-color: var(--color-primary) !important; }
+      html:not(.dark) body { background-color: var(--color-background) !important; }
+    </style>
     <script is:inline>
+      document.documentElement.classList.add("js");
       // Prevent flash of wrong theme - respects explicit user choice over system preference
       (function() {
         const theme = localStorage.getItem("theme");
@@ -112,5 +128,28 @@ const fullTitle = `${title} | borkodev`;
     </main>
     <Footer />
     <Analytics />
+    <script>
+      function initScrollReveal() {
+        const targets = document.querySelectorAll("[data-reveal]");
+        if (!targets.length) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+        );
+
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      initScrollReveal();
+      document.addEventListener("astro:after-swap", initScrollReveal);
+    </script>
   </body>
 </html>

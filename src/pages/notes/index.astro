@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+---
+
+<BaseLayout
+  title="Notes"
+  description="Occasional writing on Salesforce, integrations, and the tools I build along the way."
+>
+  <article class="container max-w-2xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <header class="mb-12" data-reveal>
+      <h1 class="font-display text-4xl font-bold tracking-tight mb-4">Notes</h1>
+      <p class="text-muted-foreground leading-relaxed">
+        Occasional writing on Salesforce, integrations, and the tools and workflows I use.
+      </p>
+    </header>
+
+    <div class="space-y-8">
+      {notes.map((note, index) => (
+        <a
+          href={`/notes/${note.id}`}
+          class="group block pb-8 border-b border-border/50 last:border-b-0"
+          data-reveal
+          style={`transition-delay: ${index * 80}ms`}
+        >
+          <time datetime={note.data.date.toISOString()} class="text-sm text-muted-foreground">
+            {formatDate(note.data.date)}
+          </time>
+          <h2 class="font-display text-xl font-semibold mt-1 mb-1.5 group-hover:text-link transition-colors">
+            {note.data.title}
+          </h2>
+          <p class="text-muted-foreground leading-relaxed">{note.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

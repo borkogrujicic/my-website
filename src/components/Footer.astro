@@ -23,14 +23,15 @@ const { variant = 'boxed' } = Astro.props;
 const footerLinks = {
   pages: [
     { href: "/", label: "Home" },
-    { href: "/blog", label: "Blog" },
-    { href: "/#contact", label: "Contact" },
-    { href: "/privacy", label: "Privacy" },
+    { href: "/work", label: "Work" },
+    { href: "/contact", label: "Contact" },
+    { href: "/about", label: "About" },
+    { href: "/notes", label: "Notes" },
   ],
-  resources: [
+  connect: [
+    { href: "mailto:borko.grujicic1@gmail.com", label: "Email", external: false },
     { href: "https://linkedin.com/in/borisavgrujicic", label: "LinkedIn", external: true },
-    { href: "https://www.salesforce.com/trailblazer/bgrujicic2", label: "Trailblazer Profile", external: true },
-    { href: "https://developer.salesforce.com", label: "Salesforce Dev", external: true },
+    { href: "https://www.salesforce.com/trailblazer/bgrujicic2", label: "Trailblazer", external: true },
   ],
 };
 
@@ -41,7 +42,7 @@ const containerClass = variant === 'fullWidth'
 
 <footer class="border-t bg-background">
   <div class:list={[containerClass, "py-12"]}>
-    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-3">
       <!-- Brand -->
       <div class="col-span-2 md:col-span-1">
         <Logo />
@@ -64,48 +65,34 @@ const containerClass = variant === 'fullWidth'
         </ul>
       </div>
 
-      <!-- Links -->
+      <!-- Connect -->
       <div>
-        <h3 class="font-semibold mb-4">Links</h3>
+        <h3 class="font-semibold mb-4">Connect</h3>
         <ul class="space-y-2">
-          {footerLinks.resources.map((link) => (
+          {footerLinks.connect.map((link) => (
             <li>
               <a
                 href={link.href}
                 class="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-                target="_blank"
-                rel="noopener noreferrer"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
               >
                 {link.label}
-                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
+                {link.external && (
+                  <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                )}
               </a>
             </li>
           ))}
         </ul>
       </div>
-
-      <!-- Connect -->
-      <div>
-        <h3 class="font-semibold mb-4">Connect</h3>
-        <a
-          href="https://linkedin.com/in/borisavgrujicic"
-          class="text-sm font-medium hover:text-foreground transition-colors inline-flex items-center gap-1"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-          <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-          </svg>
-        </a>
-      </div>
     </div>
 
     <!-- Copyright -->
     <div class="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-      <p>&copy; {new Date().getFullYear()} borkodev</p>
+      <p>&copy; {new Date().getFullYear()} borko.dev</p>
     </div>
   </div>
 </footer>

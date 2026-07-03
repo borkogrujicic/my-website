@@ -1,0 +1,45 @@
+---
+/**
+ * Monogram
+ *
+ * "BG" initials mark used as the brand icon (Logo) and as the About page
+ * avatar fallback when no real photo is set.
+ *
+ * @example
+ * ```astro
+ * <Monogram size="md" />
+ * <Monogram size="xl" class="w-full h-full" />
+ * ```
+ */
+interface Props {
+  /** Size variant - controls both container and text size */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Additional CSS classes (e.g. "w-full h-full" to fill a parent container) */
+  class?: string;
+  /** Accessible label. Omit for purely decorative uses (e.g. next to a text logo). */
+  label?: string;
+}
+
+const { size = 'md', class: className = '', label } = Astro.props;
+
+const sizeClasses: Record<string, string> = {
+  sm: 'h-5 w-5 text-[9px]',
+  md: 'h-8 w-8 text-xs',
+  lg: 'h-12 w-12 text-lg',
+  xl: 'h-28 w-28 text-3xl',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center justify-center rounded-full font-display font-bold tracking-tight',
+    'bg-gradient-to-br from-primary to-[#032d60] text-white ring-2 ring-highlight ring-offset-2 ring-offset-background',
+    sizeClasses[size],
+    className,
+  ]}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+>
+  BG
+</span>

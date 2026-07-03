@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes", ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+interface Props {
+  note: CollectionEntry<"notes">;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+---
+
+<BaseLayout
+  title={note.data.title}
+  description={note.data.description}
+  type="article"
+  publishedTime={note.data.date}
+>
+  <article class="container max-w-2xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <a href="/notes" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-link transition-colors mb-8">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Notes
+    </a>
+
+    <header class="mb-10" data-reveal>
+      <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        {note.data.title}
+      </h1>
+      <time datetime={note.data.date.toISOString()} class="text-sm text-muted-foreground">
+        {formatDate(note.data.date)}
+      </time>
+    </header>
+
+    <div class="prose prose-neutral dark:prose-invert max-w-none" data-reveal>
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
